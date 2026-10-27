@@ -41,7 +41,7 @@ async function afterResolve(ctx) {
     return `\n\n🏆 بازی تمام شد! برنده: ${win.length ? win.map(mention).join('، ') : 'هیچ‌کس'}`;
   }
   const next = await advanceTurn(env, chat);
-  return `\n\n🎯 نوبت: ${mention(next)}`;
+  return next ? `\n\n🎯 نوبت: ${mention(next)}` : '';
 }
 
 async function resolveHits(ctx, target, defValue, label) {
@@ -226,14 +226,14 @@ async function attack(ctx) {
   const head = `🎲 ${mention(me)}: مثبت ${roll.pos} − منفی ${roll.neg} = ${roll.result}`;
   if (roll.result <= 0) {
     const next = await advanceTurn(env, chat);
-    return say(ctx, `${head}\n😶 خنثی شد، اتفاقی نیفتاد.\n\n🎯 نوبت: ${mention(next)}`);
+    return say(ctx, `${head}\n😶 خنثی شد، اتفاقی نیفتاد.${next ? `\n\n🎯 نوبت: ${mention(next)}` : ''}`);
   }
 
   const dmg = techDamage(tech, roll.result);
   const cost = npCost(dmg, tech.kind);
   if (me.np < cost) {
     const next = await advanceTurn(env, chat);
-    return say(ctx, `${head}\n💥 دمیج ${dmg}، هزینه ${cost} NP ولی فقط ${me.np} داری. تکنیک شکست خورد و نوبت پرید.\n\n🎯 نوبت: ${mention(next)}`);
+    return say(ctx, `${head}\n💥 دمیج ${dmg}، هزینه ${cost} NP ولی فقط ${me.np} داری. تکنیک شکست خورد و نوبت پرید.${next ? `\n\n🎯 نوبت: ${mention(next)}` : ''}`);
   }
 
   const spam = me.last_tech === key ? me.spam + 1 : 1;

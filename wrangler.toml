@@ -8,9 +8,10 @@ database_name = "anime-rpg"
 database_id = "a94e7427-3f74-4021-bd43-e3dbaada4795"
 
 [vars]
-# آیدی عددی تلگرام مسترها، با کاما جدا کن
-MASTER_IDS = "123456789"
+# آیدی عددی مسترهای گروه، با کاما جدا کن
+MASTER_IDS = "8770847658"
 
-# سکرت‌ها با دستور زیر ست می‌شوند (داخل این فایل ننویس):
+# مقادیر محرمانه را با wrangler secret تنظیم کن، نه داخل این فایل:
 # npx wrangler secret put BOT_TOKEN
-# npx wrangler secret put WEBHOOK_SECRET
+# npx wrangler secret put WEBHOOK_SECRET 
+ 

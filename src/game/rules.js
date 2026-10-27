@@ -1,33 +1,36 @@
-// قوانین پایه‌ی بازی. همه‌ی عددها اینجا یا در پوشه‌ی data تغییر می‌کنند.
+// قوانین فعلی بازی؛ مبنای مقادیر از توضیحات /rules و فایل testmode.js است.
+// هزینه‌های اضافه برای نوع‌های خاص در این نسخه ۱۰ NP هستند؛ در صورت داشتن مقدار توافق‌شده، این دو مقدار را تغییر بده.
+export const STEP = 5;
+export const MAX_SPAM = 2;
+export const AOE_EXTRA = 10;
+export const UNDEFENDABLE_EXTRA = 10;
 
-export const MAX_SPAM = 2; // حداکثر دو بار پشت هم؛ بار سوم ممنوع
-export const STEP = 5; // افزایش دمیج به ازای هر عدد تاس
-export const AOE_EXTRA = 10; // هزینه‌ی اضافه‌ی همگانی
-export const UNDEFENDABLE_EXTRA = 5; // هزینه‌ی اضافه‌ی غیرقابل‌دفاع
+export function d10() {
+  return Math.floor(Math.random() * 10) + 1;
+}
 
-export const d10 = () => 1 + Math.floor(Math.random() * 10);
-
-// دو تاس: مثبت و منفی. نتیجه = مثبت - منفی (سقف ۹). صفر یا منفی یعنی خنثی.
+// نتیجه = تاس مثبت - تاس منفی؛ نتیجه‌های صفر و منفی خنثی‌اند.
 export function rollAttack() {
   const pos = d10();
   const neg = d10();
   return { pos, neg, result: pos - neg };
 }
 
-// عدد ۱ = دمیج پایه، هر عدد بعدی ۵ بیشتر
 export function techDamage(tech, result) {
-  return tech.base + STEP * (result - 1);
+  if (!tech || !Number.isFinite(Number(tech.base)) || !Number.isFinite(Number(result))) return 0;
+  return Math.max(0, Number(tech.base) + STEP * (Number(result) - 1));
 }
 
-// نصف دمیج، گرد به پایین تا مضرب ۵، بعد ۵ اضافه. همگانی +۱۰، غیرقابل‌دفاع +۵
-export function npCost(dmg, kind) {
-  let cost = Math.floor(dmg / 2 / 5) * 5 + 5;
-  if (kind === 'aoe') cost += AOE_EXTRA;
-  if (kind === 'undefendable') cost += UNDEFENDABLE_EXTRA;
-  return cost;
+// نصف دمیج، رو به پایین تا مضرب ۵، سپس ۵ هزینه پایه.
+// نوع AOE و undefendable هزینه اضافه دارند.
+export function npCost(dmg, kind = 'normal') {
+  const base = Math.floor((Math.max(0, Number(dmg) || 0) / 2) / 5) * 5 + 5;
+  if (kind === 'aoe') return base + AOE_EXTRA;
+  if (kind === 'undefendable') return base + UNDEFENDABLE_EXTRA;
+  return base;
 }
 
-// دفاع: تاس مخصوص هر دفاع، مقدار = پایه + (افزایش به ازای هر عدد × عدد تاس)
-export function defenseValue(def, roll) {
-  return def.base + def.perDie * roll;
+export function defenseValue(defense, roll) {
+  if (!defense) return 0;
+  return Math.max(0, Number(defense.base) + Number(defense.perDie) * Number(roll));
 }
