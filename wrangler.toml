@@ -10,7 +10,7 @@ database_id = "a94e7427-3f74-4021-bd43-e3dbaada4795"
 [vars]
 # آیدی عددی مسترهای گروه، با کاما جدا کن
 MASTER_IDS = "7548075013"
-OWENER-ID = "7548075013"
+OWENER_ID = "7548075013"
 
 # مقادیر محرمانه را با wrangler secret تنظیم کن، نه داخل این فایل:
 # npx wrangler secret put BOT_TOKEN
