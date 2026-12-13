@@ -1,7 +1,12 @@
-// دفاع‌ها (۷ رنک). مقدار دفاع = base + perDie × عدد تاس (۱ تا ۱۰)
-// فقط «جاخالی» عدد واقعی دارد (تاس ۱ = ۵ دمیج دفاع). بقیه‌ی ۶ رنک را از رفیقت بگیر و اضافه کن.
-export const DEFENSES = {
-  dodge: { name: 'جاخالی', base: 0, perDie: 5 },
-  // نمونه:
-  // block: { name: 'بلاک', base: 0, perDie: 0 },
-};
+// Backward-compatible runtime adapter. Canonical records live in data/catalog/defenses/.
+import { DEFENSE_CATALOG } from './catalog/defenses/index.js';
+
+export const DEFENSES = Object.fromEntries(DEFENSE_CATALOG.map((defense) => [
+  defense.key,
+  {
+    name: defense.name.fa,
+    rank: defense.rank,
+    base: defense.base,
+    perDie: defense.perDie,
+  },
+]));

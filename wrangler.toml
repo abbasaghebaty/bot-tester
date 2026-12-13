@@ -1,17 +1,30 @@
-
 name = "anime-rpg-bot"
 main = "src/index.js"
 compatibility_date = "2026-10-01"
+
+[observability]
+enabled = true
 
 [[d1_databases]]
 binding = "DB"
 database_name = "anime-rpg"
 database_id = "a94e7427-3f74-4021-bd43-e3dbaada4795"
+migrations_dir = "migrations"
 
-# آیدی عددی مسترهای گروه
 [vars]
-MASTER_IDS = "7548075013"
+# Public Telegram username used to build private character-selection deep links.
+BOT_USERNAME = "abbas_developerbot"
+# آیدی عددی مالک ربات؛ تنها این آیدی و ادمین‌های مجاز به Ruleset دسترسی دارند.
+OWNER_IDS = "7548075013"
+# آیدی عددی ادمین‌های مجاز (با ویرگول جدا کن). این افراد به Ruleset، گزارش‌ها و ابزارهای مدیریتی دسترسی دارند.
+ADMIN_IDS = ""
 
 # مقادیر محرمانه را با wrangler secret تنظیم کن، نه داخل این فایل:
 # npx wrangler secret put BOT_TOKEN
 # npx wrangler secret put WEBHOOK_SECRET
+
+# Optional Telegram delivery/backoff tuning. Defaults are used when unset.
+# TELEGRAM_SEND_INTERVAL_MS = "1000"        # per-chat send spacing inside one isolate
+# TELEGRAM_RETRY_BASE_MS = "500"            # base delay for bounded 5xx/network retries
+# TELEGRAM_MAX_RETRY_WAIT_MS = "15000"      # never sleep/retry longer than this
+# TELEGRAM_RATE_LIMIT_FALLBACK_MS = "3000"  # used only when a 429 has no retry_after
